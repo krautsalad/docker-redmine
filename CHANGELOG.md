@@ -1,7 +1,7 @@
 # 7.0.4-1
 
 - Redmine update
-- Added OpalePurple theme
+- Added Opalepurple theme
 
 # 7.0.0-1
 
