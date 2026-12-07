@@ -1,7 +1,8 @@
 #!/bin/sh
 set -ex
 
-REDMINE_VERSION=7.0.0-alpine
+OPALE_BUILDER_REV=master
+REDMINE_VERSION=7.0.4-alpine
 
 SCRIPT_DIR=$(cd "$(dirname "$0")" && pwd)
 VERSION=$(git describe --tags "$(git rev-list --tags --max-count=1)")
@@ -9,6 +10,7 @@ VERSION=$(git describe --tags "$(git rev-list --tags --max-count=1)")
 BUILD_CONTEXT="${SCRIPT_DIR}/"
 
 docker buildx build \
+--build-arg OPALE_BUILDER_REV=${OPALE_BUILDER_REV} \
 --build-arg REDMINE_VERSION=${REDMINE_VERSION} \
 --no-cache \
 --platform linux/amd64,linux/arm64 \
@@ -19,6 +21,7 @@ docker buildx build \
 "${BUILD_CONTEXT}"
 
 until docker buildx build \
+    --build-arg OPALE_BUILDER_REV=${OPALE_BUILDER_REV} \
     --build-arg REDMINE_VERSION=${REDMINE_VERSION} \
     --platform linux/amd64,linux/arm64 \
     --push \

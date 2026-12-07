@@ -6,6 +6,7 @@ Enhanced Redmine installation with memcached and sidekiq support.
 
 - dalli: Memcached client for caching performance improvements
 - sidekiq: Background job processing for asynchronous tasks
+- opalepurple: Theme built from [custom-opale-builder](https://github.com/gagnieray/custom-opale-builder) 
 - redmineup: Common libraries for [RedmineUP](https://www.redmineup.com) plugins
 
 ## Source Code
