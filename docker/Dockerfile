@@ -26,6 +26,6 @@ RUN apk update && \
     apk del .build-deps && \
     rm -rf /root/.cache /tmp/* /var/cache/apk/* /var/tmp/*
 
-COPY --from=build --chown=redmine:redmine /build/dist/opalepurple /usr/src/redmine/public/themes/opalepurple
+COPY --from=build --chown=redmine:redmine /build/dist/opalepurple /usr/src/redmine/themes/opalepurple
 
 USER redmine
