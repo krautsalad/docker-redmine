@@ -12,7 +12,8 @@ RUN git clone --depth 1 --recurse-submodules --shallow-submodules --branch "$OPA
 COPY docker/opalepurple/_custom-variables.scss /build/src/_custom-variables.scss
 
 WORKDIR /build
-RUN ./build -n opalepurple
+RUN cp -a src/favicon.example src/favicon && \
+    ./build -n opalepurple
 
 FROM redmine:${REDMINE_VERSION:-latest}
 
